@@ -17,6 +17,7 @@
 
 "use strict";
 
+const fs = require("fs");
 const CardCreatr = require("card-creatr");
 const store = require("../store");
 const Utils = require("./utils");
@@ -159,6 +160,17 @@ function printPageCanvasPdf2(options, progress, next) {
 	}
 }
 
+function exportSVG(options, progress, next) {
+	let {filePath} = options;
+	if (!filePath) return;
+	try {
+		let { svgString } = getPageSvg(options);
+		fs.writeFile(filePath, svgString, next);
+	} catch(err) {
+		next(err);
+	}
+}
+
 function printCardCanvasZip(options, progress, next) {
 	let {filePath} = options;
 	if (!filePath) return;
@@ -181,4 +193,4 @@ function printCardCanvasZip(options, progress, next) {
 }
 
 
-module.exports = { getPageSvg, getCardSvgs, printPageCanvasPdf, printPageCanvasPdf2, printCardCanvasZip };
+module.exports = { getPageSvg, getCardSvgs, printPageCanvasPdf, printPageCanvasPdf2, exportSVG, printCardCanvasZip };

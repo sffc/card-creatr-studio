@@ -115,6 +115,17 @@ electron.ipcRenderer.on("print4", (event, message) => {
 		else alert("File export is finished");
 	});
 });
+electron.ipcRenderer.on("exportSVG", (event, message) => {
+	vm.spinnerCount++;
+	vm.spinnerText = "Calculating…";
+	pagePrinterFallback.exportSVG(message, ipcStatusUpdate, (err) => {
+		vm.spinnerCount--;
+		if (err) {
+			console.error(err);
+			alert("Error: " + err.message);
+		}
+	});
+});
 electron.ipcRenderer.on("cardImages1", (event, message) => {
 	vm.spinnerCount++;
 	vm.spinnerText = "Calculating…";
