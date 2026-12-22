@@ -239,6 +239,12 @@ class CustomMenu extends EventEmitter {
 					}
 				},
 				{
+					label: "Export to SVG…",
+					click: (item, focusedWindow) => {
+						this.emit("exportSVG", focusedWindow);
+					}
+				},
+				{
 					label: "Export Card Images…",
 					accelerator: "CmdOrCtrl+Shift+E",
 					click: (item, focusedWindow) => {

@@ -129,6 +129,20 @@ menu.on("print5fb", (browserWindow) => {
 	});
 });
 
+menu.on("exportSVG", (browserWindow) => {
+	let window = global.windowManager.getByBrowserWindow(browserWindow);
+	let path = window.path && window.path + ".svg" || "export.svg";
+	electron.dialog.showSaveDialog(browserWindow, {
+		defaultPath: path,
+		filters: [
+			{name: "SVG File", extensions: ["svg"]}
+		]
+	}).then(({ filePath }) => {
+		if (!filePath) return;
+		window.exportSVG({ filePath });
+	});
+});
+
 menu.on("cardImages1", (browserWindow) => {
 	electron.dialog.showSaveDialog(browserWindow, {
 		defaultPath: "cards.zip",

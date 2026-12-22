@@ -81,6 +81,10 @@ class CustomWindow extends EventEmitter {
 		this._sendMessage("print4", options);
 	}
 
+	exportSVG(options) {
+		this._sendMessage("exportSVG", options);
+	}
+
 	cardImages1(options) {
 		this._sendMessage("cardImages1", options);
 	}
